@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+﻿// SPDX-License-Identifier: GPL-3.0-or-later
 //
 // NeoText - Lightweight, Native Windows Markdown & Document Workspace
 // Copyright (C) 2026 The NeoText Project (atukay) <https://github.com/atukay/NeoText>
@@ -37,8 +37,8 @@ using Microsoft.Web.WebView2.WinForms;
 [assembly: AssemblyDescription("NeoText - High-Performance Text and Markdown Workspace")]
 [assembly: AssemblyCompany("The NeoText Project")]
 [assembly: AssemblyCopyright("Copyright © 2026 The NeoText Project (atukay)")]
-[assembly: AssemblyFileVersion("2.2.1.0")]
-[assembly: AssemblyVersion("2.2.1.0")]
+[assembly: AssemblyFileVersion("2.2.3.0")]
+[assembly: AssemblyVersion("2.2.3.0")]
 
 
 namespace NeoText
@@ -53,6 +53,16 @@ namespace NeoText
 
         [DllImport("shell32.dll", SetLastError = true)]
         private static extern int SetCurrentProcessExplicitAppUserModelID([MarshalAs(UnmanagedType.LPWStr)] string AppID);
+
+        internal static string GetProfileDir()
+        {
+            return Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                "Antigravity Apps",
+                "NeoText",
+                "WebView2"
+            );
+        }
 
         [STAThread]
         static void Main(string[] args)
@@ -98,10 +108,7 @@ namespace NeoText
 
             if (string.IsNullOrEmpty(targetFile) && string.IsNullOrEmpty(session))
             {
-                string profileDir = Path.Combine(
-                    Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                    "NeoText_WebView2"
-                );
+                string profileDir = GetProfileDir();
                 string userSettingsPath = Path.Combine(profileDir, "app_settings.json");
                 string appDir = AppDomain.CurrentDomain.BaseDirectory.TrimEnd('\\');
                 string baseSettingsPath = Path.Combine(appDir, "app_settings.json");
@@ -165,11 +172,7 @@ namespace NeoText
             bool openExternalInTabs = true;
             try
             {
-                string userSettingsPath = Path.Combine(
-                    Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                    "NeoText_WebView2",
-                    "app_settings.json"
-                );
+                string userSettingsPath = Path.Combine(GetProfileDir(), "app_settings.json");
                 string settingsPath = File.Exists(userSettingsPath) ? userSettingsPath : Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "app_settings.json");
                 if (File.Exists(settingsPath))
                 {
@@ -310,10 +313,7 @@ namespace NeoText
 
         private string targetFile;
         private readonly string appDir = AppDomain.CurrentDomain.BaseDirectory.TrimEnd('\\');
-        private readonly string profileDir = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "NeoText_WebView2"
-        );
+        private readonly string profileDir = Program.GetProfileDir();
 
         private string sessionId;
         private string sessionJs;

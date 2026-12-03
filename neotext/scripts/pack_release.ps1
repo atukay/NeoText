@@ -58,8 +58,11 @@ Copy-Item -Path (Join-Path $rootDir "LICENSE") -Destination $staging -Force
 Copy-Item -Path (Join-Path $rootDir "THIRD_PARTY_LICENSES.md") -Destination $staging -Force
 Copy-Item -Path (Join-Path $rootDir "README.md") -Destination $staging -Force
 
-# 4. Create Final Archive
-$zipName = "NeoText_v2.2.0_x64_Portable.zip"
+# 4. Create Final Archive (Version dynamically read from Program.cs - Zero Hardcode)
+$progContent = Get-Content (Join-Path $neotextDir "Program.cs") -Raw
+$verMatch = [regex]::Match($progContent, 'AssemblyVersion\("(\d+\.\d+\.\d+)(?:\.\d+)?"\)')
+$relVer = if ($verMatch.Success) { $verMatch.Groups[1].Value } else { "2.2.3" }
+$zipName = "NeoText_v$($relVer)_x64_Portable.zip"
 $zipPath = Join-Path $distDir $zipName
 if (Test-Path $zipPath) {
     Remove-Item $zipPath -Force

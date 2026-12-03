@@ -8,7 +8,7 @@
   <Identity
     Name="atukay.NeoText"
     Publisher="CN=CB1BC009-2A68-4DE9-A55B-D14EEADF97A3"
-    Version="2.2.1.0"
+    Version="2.2.3.0"
 
     ProcessorArchitecture="x64" />
 
@@ -25,6 +25,26 @@
 
   <Resources>
     <Resource Language="en-us" />
+    <Resource Language="tr-tr" />
+    <Resource Language="de-de" />
+    <Resource Language="es-es" />
+    <Resource Language="fr-fr" />
+    <Resource Language="it-it" />
+    <Resource Language="pt-br" />
+    <Resource Language="pt-pt" />
+    <Resource Language="ru-ru" />
+    <Resource Language="ja-jp" />
+    <Resource Language="ko-kr" />
+    <Resource Language="zh-cn" />
+    <Resource Language="zh-tw" />
+    <Resource Language="nl-nl" />
+    <Resource Language="pl-pl" />
+    <Resource Language="uk-ua" />
+    <Resource Language="vi-vn" />
+    <Resource Language="id-id" />
+    <Resource Language="hi-in" />
+    <Resource Language="ar-sa" />
+    <Resource Language="az-latn-az" />
   </Resources>
 
   <Capabilities>
@@ -53,20 +73,43 @@
         <uap:Extension Category="windows.fileTypeAssociation">
           <uap:FileTypeAssociation Name="markdown">
             <uap:DisplayName>Markdown Document</uap:DisplayName>
-            <uap:Logo>Assets\Square44x44Logo.png</uap:Logo>
+            <uap:Logo>Assets\DocLogo.png</uap:Logo>
             <uap:SupportedFileTypes>
               <uap:FileType>.md</uap:FileType>
               <uap:FileType>.markdown</uap:FileType>
               <uap:FileType>.mdown</uap:FileType>
+              <uap:FileType>.mkd</uap:FileType>
+              <uap:FileType>.mkdn</uap:FileType>
             </uap:SupportedFileTypes>
           </uap:FileTypeAssociation>
         </uap:Extension>
         <uap:Extension Category="windows.fileTypeAssociation">
           <uap:FileTypeAssociation Name="textdocument">
             <uap:DisplayName>Text Document</uap:DisplayName>
-            <uap:Logo>Assets\Square44x44Logo.png</uap:Logo>
+            <uap:Logo>Assets\TxtLogo.png</uap:Logo>
             <uap:SupportedFileTypes>
               <uap:FileType>.txt</uap:FileType>
+              <uap:FileType>.text</uap:FileType>
+            </uap:SupportedFileTypes>
+          </uap:FileTypeAssociation>
+        </uap:Extension>
+        <uap:Extension Category="windows.fileTypeAssociation">
+          <uap:FileTypeAssociation Name="genericdocument">
+            <uap:DisplayName>NeoText Document</uap:DisplayName>
+            <uap:Logo>Assets\GenericDocLogo.png</uap:Logo>
+            <uap:SupportedFileTypes>
+              <uap:FileType>.log</uap:FileType>
+              <uap:FileType>.csv</uap:FileType>
+              <uap:FileType>.tsv</uap:FileType>
+              <uap:FileType>.ini</uap:FileType>
+              <uap:FileType>.cfg</uap:FileType>
+              <uap:FileType>.conf</uap:FileType>
+              <uap:FileType>.yaml</uap:FileType>
+              <uap:FileType>.yml</uap:FileType>
+              <uap:FileType>.toml</uap:FileType>
+              <uap:FileType>.json</uap:FileType>
+              <uap:FileType>.xml</uap:FileType>
+              <uap:FileType>.sql</uap:FileType>
             </uap:SupportedFileTypes>
           </uap:FileTypeAssociation>
         </uap:Extension>

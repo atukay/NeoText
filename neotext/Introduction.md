@@ -288,3 +288,13 @@ def solve_linear_system(A, B, u0, x0, t):
 
 > [!CAUTION]
 > **Large File Safety Guard:** Documents exceeding 2 MB automatically switch to the lightweight raw text viewer to preserve system responsiveness.
+
+---
+
+## 💬 Thank You & Feedback
+
+Thank you for using **NeoText**! Your support — whether on the **Microsoft Store** or on **GitHub** — keeps this lightweight, privacy-first project evolving.
+
+If you encounter a bug, have an idea for a new feature, or want to share how you use NeoText, we would genuinely love to hear from you:
+- **Feature Requests & Bug Reports:** [github.com/atukay/NeoText/issues](https://github.com/atukay/NeoText/issues)
+- **Enjoying NeoText?** A quick rating or review on the Microsoft Store helps other Windows users discover the app.

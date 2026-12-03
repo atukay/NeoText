@@ -4194,8 +4194,12 @@
         autoResizeRawEditor();
       }
 
-      if (el.markdownBody) el.markdownBody.classList.add('raw-hidden');
+      if (el.markdownBody) {
+        el.markdownBody.classList.add('raw-hidden');
+        el.markdownBody.style.display = 'none';
+      }
       if (el.rawEditor) {
+        el.rawEditor.style.display = 'block';
         el.rawEditor.classList.add('visible');
 
         // Restore proportional cursor position
@@ -4228,8 +4232,14 @@
       if (el.rawEditor) state.rawMarkdown = el.rawEditor.value;
       renderMarkdown();
 
-      if (el.markdownBody) el.markdownBody.classList.remove('raw-hidden');
-      if (el.rawEditor) el.rawEditor.classList.remove('visible');
+      if (el.markdownBody) {
+        el.markdownBody.classList.remove('raw-hidden');
+        el.markdownBody.style.display = 'block';
+      }
+      if (el.rawEditor) {
+        el.rawEditor.classList.remove('visible');
+        el.rawEditor.style.display = 'none';
+      }
       if (el.toolRawBtn) el.toolRawBtn.classList.remove('active');
 
       if (state.isEditing && el.markdownBody) {
@@ -4263,9 +4273,14 @@
 
   function autoResizeRawEditor() {
     if (!el.rawEditor) return;
+    const vp = el.viewport;
+    const prevScroll = vp ? vp.scrollTop : 0;
     el.rawEditor.style.height = 'auto';
-    const minH = el.viewport ? (el.viewport.clientHeight - 80) : 400;
+    const minH = vp ? (vp.clientHeight - 80) : 400;
     el.rawEditor.style.height = Math.max(minH, el.rawEditor.scrollHeight + 80) + 'px';
+    if (vp && Math.abs(vp.scrollTop - prevScroll) > 1) {
+      vp.scrollTop = prevScroll;
+    }
   }
 
   // Bullet Popover Helpers
@@ -5619,10 +5634,11 @@
       s.src = targetScript + '?t=' + Date.now();
       s.onload = function() {
         if (window.__NEOTEXT_RELOAD_REQ__ || window.__NEOMD_RELOAD_REQ__) {
+          window.__NEOTEXT_RELOAD_REQ__ = window.__NEOMD_RELOAD_REQ__ = false;
+          if (state.isEditing) return;
           const savedScroll = el.viewport.scrollTop;
           renderData(window.__NEOTEXT_DATA__ || window.__NEOMD_DATA__);
           el.viewport.scrollTop = savedScroll;
-          window.__NEOTEXT_RELOAD_REQ__ = window.__NEOMD_RELOAD_REQ__ = false;
         }
       };
       document.head.appendChild(s);
@@ -6076,44 +6092,147 @@
     }
   }
 
+  let rawCaretMirror = null;
+
+  function isValidCaretRect(rect) {
+    return !!(rect && rect.height > 0 && (rect.top !== 0 || rect.left !== 0 || rect.width !== 0 || rect.bottom !== 0));
+  }
+
+  function getEditorLineHeight() {
+    const computed = window.getComputedStyle(el.markdownBody);
+    return parseFloat(computed.lineHeight) || (parseFloat(computed.fontSize) * 1.7) || 26;
+  }
+
+  function getRawEditorCaretClientY() {
+    if (!el.rawEditor) return null;
+    const ta = el.rawEditor;
+    const taRect = ta.getBoundingClientRect();
+    if (!taRect || taRect.height <= 0) return null;
+    if (!rawCaretMirror || !rawCaretMirror.isConnected) {
+      rawCaretMirror = document.createElement('div');
+      rawCaretMirror.style.position = 'fixed';
+      rawCaretMirror.style.top = '-9999px';
+      rawCaretMirror.style.left = '-9999px';
+      rawCaretMirror.style.visibility = 'hidden';
+      rawCaretMirror.style.pointerEvents = 'none';
+      rawCaretMirror.style.whiteSpace = 'pre-wrap';
+      rawCaretMirror.style.wordBreak = 'break-word';
+      rawCaretMirror.style.overflowWrap = 'break-word';
+      document.body.appendChild(rawCaretMirror);
+    }
+    const cs = window.getComputedStyle(ta);
+    rawCaretMirror.style.width = cs.width;
+    rawCaretMirror.style.padding = cs.padding;
+    rawCaretMirror.style.border = cs.border;
+    rawCaretMirror.style.boxSizing = cs.boxSizing;
+    rawCaretMirror.style.fontFamily = cs.fontFamily;
+    rawCaretMirror.style.fontSize = cs.fontSize;
+    rawCaretMirror.style.fontWeight = cs.fontWeight;
+    rawCaretMirror.style.lineHeight = cs.lineHeight;
+    rawCaretMirror.style.letterSpacing = cs.letterSpacing;
+    rawCaretMirror.style.tabSize = cs.tabSize;
+
+    rawCaretMirror.textContent = ta.value.substring(0, ta.selectionStart);
+    const marker = document.createElement('span');
+    marker.textContent = '\u200b';
+    rawCaretMirror.appendChild(marker);
+    return taRect.top + marker.offsetTop;
+  }
+
   function getCaretClientY() {
     const sel = window.getSelection();
     if (!sel || !sel.rangeCount) return null;
     const range = sel.getRangeAt(0);
 
-    // 1. Direct bounding client rect if height > 0
-    let rect = range.getBoundingClientRect();
-    if (rect && rect.height > 0 && rect.top > 0) {
+    // 1. Direct bounding client rect if structurally valid (allows top <= 0 when scrolled past header)
+    const rect = range.getBoundingClientRect();
+    if (isValidCaretRect(rect)) {
       return rect.top;
     }
 
     // 2. Client rects list
     const rects = range.getClientRects();
-    if (rects && rects.length > 0 && rects[0].height > 0 && rects[0].top > 0) {
+    if (rects && rects.length > 0 && isValidCaretRect(rects[0])) {
       return rects[0].top;
     }
 
-    // 3. Fallback for collapsed range at line end or trailing newline
+    const lh = getEditorLineHeight();
+
+    // 3. Fallback for collapsed range in text nodes (e.g. split node at offset 0 or after newline)
     if (range.startContainer) {
-      if (range.startContainer.nodeType === 3 && range.startOffset > 0) {
+      const node = range.startContainer;
+      if (node.nodeType === 3) {
         try {
-          const temp = range.cloneRange();
-          temp.setStart(range.startContainer, range.startOffset - 1);
-          const tRect = temp.getBoundingClientRect();
-          if (tRect && tRect.height > 0) {
-            const charBefore = range.startContainer.textContent[range.startOffset - 1];
-            if (charBefore === '\n') {
-              const computed = window.getComputedStyle(el.markdownBody);
-              const lh = parseFloat(computed.lineHeight) || (parseFloat(computed.fontSize) * 1.7) || 26;
-              return tRect.top + lh;
+          if (range.startOffset > 0) {
+            const temp = range.cloneRange();
+            temp.setStart(node, range.startOffset - 1);
+            const tRect = temp.getBoundingClientRect();
+            if (isValidCaretRect(tRect)) {
+              const charBefore = node.textContent[range.startOffset - 1];
+              return (charBefore === '\n') ? (tRect.top + lh) : tRect.top;
             }
-            return tRect.top;
+          }
+          // Measure forward across leading newlines when caret sits at offset 0 of a split text node
+          const txt = node.textContent || '';
+          let idx = range.startOffset;
+          let nlCount = 0;
+          while (idx < txt.length && (txt[idx] === '\n' || txt[idx] === '\r')) {
+            if (txt[idx] === '\n') nlCount++;
+            idx++;
+          }
+          if (idx < txt.length) {
+            const probe = document.createRange();
+            probe.setStart(node, idx);
+            probe.setEnd(node, idx + 1);
+            const pRect = probe.getBoundingClientRect();
+            if (isValidCaretRect(pRect)) {
+              return pRect.top - (nlCount * lh);
+            }
+          }
+          if (node.previousSibling) {
+            if (node.previousSibling.nodeType === 1) {
+              const pr = node.previousSibling.getBoundingClientRect();
+              if (pr && pr.height > 0) return pr.bottom;
+            } else if (node.previousSibling.nodeType === 3 && node.previousSibling.length > 0) {
+              const pLen = node.previousSibling.length;
+              const pr = document.createRange();
+              pr.setStart(node.previousSibling, pLen - 1);
+              pr.setEnd(node.previousSibling, pLen);
+              const prRect = pr.getBoundingClientRect();
+              if (isValidCaretRect(prRect)) {
+                return (node.previousSibling.textContent[pLen - 1] === '\n') ? (prRect.top + lh) : prRect.top;
+              }
+            }
           }
         } catch (e) {}
-      } else if (range.startContainer.nodeType === 1) {
-        const elemRect = range.startContainer.getBoundingClientRect();
-        if (elemRect && elemRect.height > 0) {
-          return elemRect.top;
+      } else if (node.nodeType === 1) {
+        // Never use the root container's top (e.g. #markdown-body or tall block), which flings the viewport upward
+        const child = node.childNodes[range.startOffset] || (range.startOffset > 0 ? node.childNodes[range.startOffset - 1] : null);
+        if (child) {
+          if (child.nodeType === 1) {
+            const cRect = child.getBoundingClientRect();
+            if (cRect && (cRect.height > 0 || cRect.top !== 0)) {
+              if (!node.childNodes[range.startOffset] && range.startOffset > 0) {
+                return Math.max(cRect.top, cRect.bottom - lh);
+              }
+              return cRect.top;
+            }
+          } else if (child.nodeType === 3 && child.length > 0) {
+            try {
+              const cr = document.createRange();
+              const useEnd = !node.childNodes[range.startOffset] && range.startOffset > 0;
+              cr.setStart(child, useEnd ? child.length - 1 : 0);
+              cr.setEnd(child, useEnd ? child.length : 1);
+              const cRect = cr.getBoundingClientRect();
+              if (isValidCaretRect(cRect)) return cRect.top;
+            } catch (e) {}
+          }
+        }
+        if (node !== el.markdownBody) {
+          const elemRect = node.getBoundingClientRect();
+          if (elemRect && elemRect.height > 0 && elemRect.height <= lh * 2.5) {
+            return elemRect.top;
+          }
         }
       }
     }
@@ -6124,29 +6243,17 @@
   function triggerTypewriterScroll() {
     if (!state.typewriterScrolling || !state.isEditing || !el.viewport) return;
 
-    if (state.isRawMode && el.rawEditor) {
-      const textBeforeCaret = el.rawEditor.value.substring(0, el.rawEditor.selectionStart);
-      const lineIndex = textBeforeCaret.split('\n').length - 1;
-      const computed = window.getComputedStyle(el.rawEditor);
-      const lh = parseFloat(computed.lineHeight) || 24;
-      const caretY = lineIndex * lh;
-      const targetScroll = caretY - (el.viewport.clientHeight * 0.45);
-      el.viewport.scrollTo({
-        top: Math.max(0, targetScroll),
-        behavior: 'smooth'
-      });
-      return;
-    }
-
-    const caretClientY = getCaretClientY();
-    if (caretClientY === null) return;
+    const caretClientY = (state.isRawMode && el.rawEditor)
+      ? getRawEditorCaretClientY()
+      : getCaretClientY();
+    if (caretClientY === null || !Number.isFinite(caretClientY)) return;
 
     const vpRect = el.viewport.getBoundingClientRect();
     const targetY = vpRect.top + (vpRect.height * 0.45);
     const delta = caretClientY - targetY;
     if (Math.abs(delta) > 3) {
-      el.viewport.scrollBy({
-        top: delta,
+      el.viewport.scrollTo({
+        top: Math.max(0, el.viewport.scrollTop + delta),
         behavior: 'smooth'
       });
     }
@@ -7553,10 +7660,74 @@
       el.markdownBody.addEventListener('mouseup', updateToolbarActiveStates);
     }
 
-    // Viewport background click in edit mode -> focus document body only when clicking outside text area
+    function findNearestEditableBlockAtY(clientY) {
+      if (!el.markdownBody) return null;
+      const blocks = Array.from(el.markdownBody.querySelectorAll('p, h1, h2, h3, h4, h5, h6, li, pre, td, th'))
+        .filter(blk => {
+          if (blk.closest('[contenteditable="false"]')) return false;
+          const r = blk.getBoundingClientRect();
+          return r && r.height > 0 && r.width > 0;
+        });
+      if (!blocks.length) return null;
+
+      let best = null;
+      let bestDist = Infinity;
+      for (const blk of blocks) {
+        const r = blk.getBoundingClientRect();
+        if (clientY >= r.top && clientY <= r.bottom) {
+          return { blk, rect: r, dist: 0 };
+        }
+        const dist = clientY < r.top ? (r.top - clientY) : (clientY - r.bottom);
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = { blk, rect: r, dist };
+        }
+      }
+      return best;
+    }
+
+    function placeCaretNearPoint(clientX, clientY) {
+      if (!el.markdownBody || typeof document.caretRangeFromPoint !== 'function') return false;
+      const mbRect = el.markdownBody.getBoundingClientRect();
+      if (!mbRect || mbRect.width <= 0) return false;
+
+      const clampedX = Math.min(Math.max(clientX, mbRect.left + 8), mbRect.right - 8);
+      let probeY = clientY;
+      let targetBlk = null;
+
+      if (!isPlainTextDoc(state.fileName)) {
+        const hit = findNearestEditableBlockAtY(clientY);
+        if (!hit || hit.dist > 48) return false;
+        targetBlk = hit.blk;
+        probeY = Math.min(Math.max(clientY, hit.rect.top + 4), hit.rect.bottom - 4);
+      } else {
+        probeY = Math.min(Math.max(clientY, mbRect.top + 4), mbRect.bottom - 4);
+      }
+
+      const probeX = targetBlk
+        ? Math.min(Math.max(clientX, targetBlk.getBoundingClientRect().left + 6), targetBlk.getBoundingClientRect().right - 6)
+        : clampedX;
+
+      const range = document.caretRangeFromPoint(probeX, probeY);
+      if (!range || !el.markdownBody.contains(range.startContainer)) return false;
+      const sc = range.startContainer;
+      const scEl = sc.nodeType === 3 ? sc.parentElement : sc;
+      if (scEl && scEl.closest && scEl.closest('[contenteditable="false"]')) return false;
+      if (!isPlainTextDoc(state.fileName) && sc === el.markdownBody) return false;
+
+      const sel = window.getSelection();
+      if (!sel) return false;
+      sel.removeAllRanges();
+      sel.addRange(range);
+      el.markdownBody.focus({ preventScroll: true });
+      return true;
+    }
+
+    // Viewport background click in edit mode -> place caret on matching line row, or end if below content
     if (el.viewport) {
       el.viewport.addEventListener('click', (e) => {
         if (state.isEditing && !state.isRawMode && e.target === el.viewport) {
+          if (placeCaretNearPoint(e.clientX, e.clientY)) return;
           const sel = window.getSelection();
           if (!sel || !sel.rangeCount || !el.markdownBody.contains(sel.anchorNode)) {
             focusEditable(el.markdownBody, true);
@@ -7618,8 +7789,17 @@
           updateLineNumbers();
         }
       });
-      el.markdownBody.addEventListener('click', () => {
-        // Do not auto-scroll on click; caret position is set without moving the viewport
+      el.markdownBody.addEventListener('click', (e) => {
+        // Do not auto-scroll on click; preserve native text caret and rescue only non-editable gap/chrome snaps
+        if (!state.isEditing || state.isRawMode || isPlainTextDoc(state.fileName)) return;
+        const sel = window.getSelection();
+        if (!sel || !sel.isCollapsed) return;
+        const onCalloutTitle = !!(e.target && e.target.closest && e.target.closest('.callout-title'));
+        const inBareContainerGap = (e.target === el.markdownBody || e.target.tagName === 'HR');
+        const landedOnRootContainer = (sel.rangeCount > 0 && sel.getRangeAt(0).startContainer === el.markdownBody);
+        if (onCalloutTitle || inBareContainerGap || landedOnRootContainer) {
+          placeCaretNearPoint(e.clientX, e.clientY);
+        }
       });
     }
 

@@ -42,7 +42,7 @@ namespace NeoText
 
             // Local AppData permanent physical icon cache (Guarantees instant availability at early OS boot before cloud mounts)
             string localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-            string localAssetsDir = Path.Combine(localAppData, "NeoText", "assets");
+            string localAssetsDir = Path.Combine(localAppData, "Antigravity Apps", "NeoText", "assets");
             try
             {
                 if (!Directory.Exists(localAssetsDir))
@@ -55,9 +55,12 @@ namespace NeoText
             string srcAppIco = File.Exists(Path.Combine(appDir, @"assets\app.ico")) 
                 ? Path.Combine(appDir, @"assets\app.ico") 
                 : Path.Combine(appDir, @"assets\neotext_app.ico");
-            string srcDocIco = srcAppIco;
-            string srcTxtIco = srcAppIco;
-            string srcGenericIco = srcAppIco;
+            string docAssetPath = Path.Combine(appDir, @"assets\doc.ico");
+            string txtAssetPath = Path.Combine(appDir, @"assets\txt.ico");
+            string genericAssetPath = Path.Combine(appDir, @"assets\generic_doc.ico");
+            string srcDocIco = File.Exists(docAssetPath) ? docAssetPath : srcAppIco;
+            string srcTxtIco = File.Exists(txtAssetPath) ? txtAssetPath : srcAppIco;
+            string srcGenericIco = File.Exists(genericAssetPath) ? genericAssetPath : srcDocIco;
 
             string localAppIco = Path.Combine(localAssetsDir, "app.ico");
             string localDocIco = Path.Combine(localAssetsDir, "doc.ico");
@@ -66,13 +69,10 @@ namespace NeoText
 
             try
             {
-                if (File.Exists(srcAppIco))
-                {
-                    File.Copy(srcAppIco, localAppIco, true);
-                    File.Copy(srcAppIco, localDocIco, true);
-                    File.Copy(srcAppIco, localTxtIco, true);
-                    File.Copy(srcAppIco, localGenericIco, true);
-                }
+                if (File.Exists(srcAppIco)) File.Copy(srcAppIco, localAppIco, true);
+                if (File.Exists(srcDocIco)) File.Copy(srcDocIco, localDocIco, true);
+                if (File.Exists(srcTxtIco)) File.Copy(srcTxtIco, localTxtIco, true);
+                if (File.Exists(srcGenericIco)) File.Copy(srcGenericIco, localGenericIco, true);
             }
             catch (Exception ex)
             {
@@ -86,7 +86,7 @@ namespace NeoText
             string quotedGenericIco = "\"" + (File.Exists(localGenericIco) ? localGenericIco : srcGenericIco) + "\"";
             string contextMenuAppIcon = File.Exists(localAppIco) ? localAppIco : srcAppIco;
 
-            Console.OutputEncoding = System.Text.Encoding.UTF8;
+            try { Console.OutputEncoding = System.Text.Encoding.UTF8; } catch { }
             Console.WriteLine("Registering NeoText Windows Shell Associations (MD, Markdown, TXT, Generic)...");
 
             // Create / update Windows Start Menu shortcut
@@ -250,6 +250,35 @@ namespace NeoText
                 if (key != null) key.SetValue("", quotedTxtIco);
             }
 
+            // 9c. OpenWithProgids for additional Markdown & Generic supported formats (uses generic_doc.ico)
+            string[] extraMdExts = new string[] { ".mdown", ".mkd", ".mkdn" };
+            foreach (string ext in extraMdExts)
+            {
+                using (RegistryKey progKey = Registry.CurrentUser.CreateSubKey(@"Software\Classes\" + ext + @"\OpenWithProgids"))
+                {
+                    if (progKey != null) progKey.SetValue("NeoText.Document", new byte[0], RegistryValueKind.None);
+                }
+                using (RegistryKey iconKey = Registry.CurrentUser.CreateSubKey(@"Software\Classes\SystemFileAssociations\" + ext + @"\DefaultIcon"))
+                {
+                    if (iconKey != null) iconKey.SetValue("", quotedDocIco);
+                }
+            }
+
+            string[] genericExts = new string[] {
+                ".text", ".log", ".bat", ".cmd",
+                ".json", ".xml", ".ini", ".cfg", ".conf",
+                ".yaml", ".yml", ".toml", ".csv", ".tsv",
+                ".sql", ".py", ".js", ".ts", ".cs", ".sh",
+                ".env", ".properties"
+            };
+            foreach (string ext in genericExts)
+            {
+                using (RegistryKey progKey = Registry.CurrentUser.CreateSubKey(@"Software\Classes\" + ext + @"\OpenWithProgids"))
+                {
+                    if (progKey != null) progKey.SetValue("NeoText.GenericDocument", new byte[0], RegistryValueKind.None);
+                }
+            }
+
             // 10. HKCU\Software\Classes\Applications\NeoText.exe
             using (RegistryKey key = Registry.CurrentUser.CreateSubKey(@"Software\Classes\Applications\NeoText.exe"))
             {
@@ -360,42 +389,6 @@ namespace NeoText
                 }
             }
 
-            // 13d. Compatibility Bridge: NeoMD.Document (Points legacy references to NeoText & doc.ico)
-            using (RegistryKey key = Registry.CurrentUser.CreateSubKey(@"Software\Classes\NeoMD.Document"))
-            {
-                if (key != null)
-                {
-                    key.SetValue("", "Markdown Belgesi (NeoText)");
-                    key.SetValue("FriendlyTypeName", "NeoText Markdown Document");
-                    using (RegistryKey iconKey = key.CreateSubKey("DefaultIcon"))
-                    {
-                        if (iconKey != null) iconKey.SetValue("", quotedDocIco);
-                    }
-                    using (RegistryKey cmdKey = key.CreateSubKey(@"shell\open\command"))
-                    {
-                        if (cmdKey != null) cmdKey.SetValue("", openCommand);
-                    }
-                }
-            }
-
-            // 13e. Compatibility Bridge: NeoMD.TextDocument (Points legacy references to NeoText & txt.ico)
-            using (RegistryKey key = Registry.CurrentUser.CreateSubKey(@"Software\Classes\NeoMD.TextDocument"))
-            {
-                if (key != null)
-                {
-                    key.SetValue("", "Metin Belgesi (NeoText)");
-                    key.SetValue("FriendlyTypeName", "NeoText Text Document");
-                    using (RegistryKey iconKey = key.CreateSubKey("DefaultIcon"))
-                    {
-                        if (iconKey != null) iconKey.SetValue("", quotedTxtIco);
-                    }
-                    using (RegistryKey cmdKey = key.CreateSubKey(@"shell\open\command"))
-                    {
-                        if (cmdKey != null) cmdKey.SetValue("", openCommand);
-                    }
-                }
-            }
-
             // 14. Purge Explorer Icon Cache if requested
             bool purge = (args.Length > 0 && args[0].ToLower().Contains("cache")) || true;
             if (purge)
@@ -419,12 +412,36 @@ namespace NeoText
                 DeleteSubKeyTreeSafe(Registry.CurrentUser, @"Software\Classes\SystemFileAssociations\.txt\shell\NeoMD");
                 DeleteSubKeyTreeSafe(Registry.CurrentUser, @"Software\Classes\Applications\NeoMD.exe");
                 DeleteSubKeyTreeSafe(Registry.CurrentUser, @"Software\Microsoft\Windows\CurrentVersion\App Paths\NeoMD.exe");
+                DeleteSubKeyTreeSafe(Registry.CurrentUser, @"Software\Classes\NeoMD.Document");
+                DeleteSubKeyTreeSafe(Registry.CurrentUser, @"Software\Classes\NeoMD.TextDocument");
                 DeleteSubKeyTreeSafe(Registry.CurrentUser, @"Software\Microsoft\Windows\CurrentVersion\Explorer\FileExts\.md\UserChoiceLatest");
+                CleanLegacyExtShellIfNeoMD(".md");
+                CleanLegacyExtShellIfNeoMD(".markdown");
+                CleanLegacyExtShellIfNeoMD(".txt");
             }
             catch (Exception ex)
             {
                 Console.WriteLine("Notice cleaning legacy keys: " + ex.Message);
             }
+        }
+
+        private static void CleanLegacyExtShellIfNeoMD(string ext)
+        {
+            try
+            {
+                using (RegistryKey cmdKey = Registry.CurrentUser.OpenSubKey(@"Software\Classes\" + ext + @"\shell\open\command"))
+                {
+                    if (cmdKey != null)
+                    {
+                        string val = cmdKey.GetValue("") as string ?? "";
+                        if (val.IndexOf("NeoMD", StringComparison.OrdinalIgnoreCase) >= 0)
+                        {
+                            DeleteSubKeyTreeSafe(Registry.CurrentUser, @"Software\Classes\" + ext + @"\shell");
+                        }
+                    }
+                }
+            }
+            catch { }
         }
 
         private static void DeleteSubKeyTreeSafe(RegistryKey root, string subKey)
