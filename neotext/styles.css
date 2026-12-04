@@ -395,14 +395,7 @@ html, body {
 .stat-label { color: var(--text-secondary); }
 .stat-value { font-weight: 600; color: var(--text-primary); }
 
-/* File Path in Stats Pane (Slightly enlarged font) */
-#stat-path {
-  font-size: 13px !important;
-  line-height: 1.5;
-  word-break: break-all;
-  color: var(--text-secondary);
-  font-family: var(--font-mono);
-}
+/* File Path in Stats Pane uses .stat-path-text below */
 
 /* Search Pane */
 .search-box {
@@ -986,6 +979,7 @@ html[data-theme="light"] .dropdown-mode-badge.window-mode {
 
 /* Content Viewport */
 #content-viewport {
+  position: relative;
   flex: 1;
   overflow-y: auto;
   overflow-x: hidden;
@@ -2401,17 +2395,25 @@ html[dir="rtl"] .edit-toolbar {
   color: var(--text-heading);
 }
 
-.stat-path-text {
+.stat-path-text,
+#stat-path {
   font-family: var(--font-mono, monospace);
-  font-size: calc(11px * var(--ui-scale)) !important;
+  font-size: calc(10px * var(--ui-scale)) !important;
   color: var(--text-muted) !important;
   font-weight: normal !important;
-  max-width: 140px;
+  max-width: 155px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   display: inline-block;
   text-align: right;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.stat-path-text:hover,
+#stat-path:hover {
+  color: var(--text-primary) !important;
 }
 
 /* New Tab Button (+) in Header Right */
@@ -3294,27 +3296,43 @@ html[dir="rtl"] .recent-file-remove {
 /* 4. Line Numbers Gutter */
 .line-numbers-gutter {
   position: absolute;
-  top: calc(72px * var(--ui-scale));
-  left: 0;
   width: 44px;
   text-align: right;
   padding-right: 8px;
   font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 1.6;
   color: var(--text-muted);
   user-select: none;
   pointer-events: none;
-  opacity: 0.65;
+  opacity: 0.7;
   border-right: 1px solid var(--border-subtle);
   box-sizing: border-box;
   display: none;
   z-index: 5;
-  white-space: pre;
+}
+
+.line-numbers-gutter .gutter-line-num {
+  position: absolute;
+  right: 8px;
+  font-size: var(--gutter-font-size, calc(var(--content-font-size, 16px) * 0.85));
+  height: var(--gutter-lh, 24px);
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  text-align: right;
+  font-family: var(--font-mono);
+  user-select: none;
+  pointer-events: none;
 }
 
 body.show-line-numbers #line-numbers-gutter {
   display: block;
+}
+
+body.show-line-numbers #content-viewport {
+  padding-left: 56px;
 }
 
 /* 5. Drag & Drop Overlay */
@@ -3357,7 +3375,7 @@ body.show-line-numbers #line-numbers-gutter {
 /* 6. Typewriter Mode Viewport Padding */
 #markdown-body.typewriter-mode,
 .raw-editor.typewriter-mode {
-  padding-bottom: 50vh !important;
+  padding-bottom: 60vh !important;
 }
 
 

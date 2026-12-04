@@ -181,7 +181,10 @@
       autosave_5m: "5 dakikada 1",
       autosave_15m: "15 dakikada 1",
       settings_linenums: "Satır Numaraları",
-      settings_linenums_desc: "Düzenleme modunda sol kenarda satır numaralarını gösterir.",
+      settings_linenums_desc: "Düz metin (.txt) ve ham Markdown modlarında sol kenarda satır numaralarını gösterir.",
+      settings_start_edit: "Düzenleme Modunda Başlat",
+      settings_start_edit_desc: "Belgeleri açarken veya yeni belge oluştururken otomatik olarak düzenleme modunda açar.",
+      path_copied: "Dosya yolu panoya kopyalandı",
       settings_done: "Tamam",
       recent_files_title: "SON DOSYALAR",
       recent_files_clear: "Tümünü Temizle",
@@ -319,7 +322,10 @@
       autosave_5m: "Every 5 minutes",
       autosave_15m: "Every 15 minutes",
       settings_linenums: "Line Numbers",
-      settings_linenums_desc: "Show line numbers gutter in the editor.",
+      settings_linenums_desc: "Show line numbers gutter in Plain Text (.txt) and RAW Markdown modes.",
+      settings_start_edit: "Start in Edit Mode",
+      settings_start_edit_desc: "Automatically open documents and new tabs directly in Edit Mode.",
+      path_copied: "File path copied to clipboard",
       settings_done: "Done",
       recent_files_title: "RECENT FILES",
       recent_files_clear: "Clear All",
@@ -457,7 +463,10 @@
       autosave_5m: "Alle 5 Minuten",
       autosave_15m: "Alle 15 Minuten",
       settings_linenums: "Zeilennummern",
-      settings_linenums_desc: "Zeigt Zeilennummern im Editor an.",
+      settings_linenums_desc: "Zeilennummern im Klartext- (.txt) und RAW-Markdown-Modus anzeigen.",
+      settings_start_edit: "Im Bearbeitungsmodus starten",
+      settings_start_edit_desc: "Öffnet Dokumente und neue Tabs automatisch direkt im Bearbeitungsmodus.",
+      path_copied: "Dateipfad in die Zwischenablage kopiert",
       settings_done: "Fertig",
       recent_files_title: "ZULETZT GEÖFFNET",
       recent_files_clear: "Alle löschen",
@@ -595,7 +604,10 @@
       autosave_5m: "Cada 5 minutos",
       autosave_15m: "Cada 15 minutos",
       settings_linenums: "Números de línea",
-      settings_linenums_desc: "Mostrar números de línea en el editor.",
+      settings_linenums_desc: "Mostrar números de línea en modo Texto sin formato (.txt) y Markdown RAW.",
+      settings_start_edit: "Iniciar en modo edición",
+      settings_start_edit_desc: "Abre documentos y nuevas pestañas automáticamente en modo de edición.",
+      path_copied: "Ruta de archivo copiada al portapapeles",
       settings_done: "Listo",
       recent_files_title: "ARCHIVOS RECIENTES",
       recent_files_clear: "Borrar todo",
@@ -733,7 +745,10 @@
       autosave_5m: "Toutes les 5 minutes",
       autosave_15m: "Toutes les 15 minutes",
       settings_linenums: "Numéros de ligne",
-      settings_linenums_desc: "Afficher les numéros de ligne dans l'éditeur.",
+      settings_linenums_desc: "Afficher les numéros de ligne en mode Texte brut (.txt) et Markdown RAW.",
+      settings_start_edit: "Démarrer en mode édition",
+      settings_start_edit_desc: "Ouvre automatiquement les documents et nouveaux onglets en mode édition.",
+      path_copied: "Chemin du fichier copié dans le presse-papiers",
       settings_done: "Terminé",
       recent_files_title: "FICHIERS RÉCENTS",
       recent_files_clear: "Tout effacer",
@@ -871,7 +886,10 @@
       autosave_5m: "Ogni 5 minuti",
       autosave_15m: "Ogni 15 minuti",
       settings_linenums: "Numeri di riga",
-      settings_linenums_desc: "Mostra la barra dei numeri di riga nell'editor.",
+      settings_linenums_desc: "Mostra i numeri di riga in modalità Testo normale (.txt) e Markdown RAW.",
+      settings_start_edit: "Avvia in modalità modifica",
+      settings_start_edit_desc: "Apre automaticamente i documenti e le nuove schede in modalità modifica.",
+      path_copied: "Percorso del file copiato negli appunti",
       settings_done: "Fine",
       recent_files_title: "FILE RECENTI",
       recent_files_clear: "Cancella tutto",
@@ -1009,7 +1027,10 @@
       autosave_5m: "A cada 5 minutos",
       autosave_15m: "A cada 15 minutos",
       settings_linenums: "Números de linha",
-      settings_linenums_desc: "Exibir números de linha no editor.",
+      settings_linenums_desc: "Exibir números de linha nos modos Texto simples (.txt) e Markdown RAW.",
+      settings_start_edit: "Iniciar no modo de edição",
+      settings_start_edit_desc: "Abre documentos e novas abas automaticamente no modo de edição.",
+      path_copied: "Caminho do arquivo copiado para a área de transferência",
       settings_done: "Concluído",
       recent_files_title: "ARQUIVOS RECENTES",
       recent_files_clear: "Limpar tudo",
@@ -1147,7 +1168,10 @@
       autosave_5m: "Elke 5 minuten",
       autosave_15m: "Elke 15 minuten",
       settings_linenums: "Regelnummers",
-      settings_linenums_desc: "Regelnummers weergeven in de editor.",
+      settings_linenums_desc: "Regelnummers weergeven in Platte tekst (.txt) en RAW Markdown-modus.",
+      settings_start_edit: "Starten in bewerkingsmodus",
+      settings_start_edit_desc: "Opent documenten en nieuwe tabbladen automatisch direct in de bewerkingsmodus.",
+      path_copied: "Bestandspad gekopieerd naar klembord",
       settings_done: "Klaar",
       recent_files_title: "RECENTE BESTANDEN",
       recent_files_clear: "Alles wissen",
@@ -1285,7 +1309,10 @@
       autosave_5m: "Co 5 minut",
       autosave_15m: "Co 15 minut",
       settings_linenums: "Numery linii",
-      settings_linenums_desc: "Pokaż numery linii w edytorze.",
+      settings_linenums_desc: "Pokaż numery linii w trybie Zwykłego tekstu (.txt) i surowego Markdown (RAW).",
+      settings_start_edit: "Uruchamiaj w trybie edycji",
+      settings_start_edit_desc: "Automatycznie otwiera dokumenty i nowe karty bezpośrednio w trybie edycji.",
+      path_copied: "Ścieżka pliku skopiowana do schowka",
       settings_done: "Gotowe",
       recent_files_title: "OSTATNIE PLIKI",
       recent_files_clear: "Wyczyść wszystko",
@@ -1423,7 +1450,10 @@
       autosave_5m: "Каждые 5 минут",
       autosave_15m: "Каждые 15 минут",
       settings_linenums: "Номера строк",
-      settings_linenums_desc: "Отображать номера строк в редакторе.",
+      settings_linenums_desc: "Отображать номера строк в режиме обычного текста (.txt) и RAW Markdown.",
+      settings_start_edit: "Запуск в режиме редактирования",
+      settings_start_edit_desc: "Автоматически открывает документы и новые вкладки сразу в режиме редактирования.",
+      path_copied: "Путь к файлу скопирован в буфер обмена",
       settings_done: "Готово",
       recent_files_title: "НЕДАВНИЕ ФАЙЛЫ",
       recent_files_clear: "Очистить всё",
@@ -1561,7 +1591,10 @@
       autosave_5m: "Кожні 5 хвилин",
       autosave_15m: "Кожні 15 хвилин",
       settings_linenums: "Номери рядків",
-      settings_linenums_desc: "Показувати номери рядків у редакторі.",
+      settings_linenums_desc: "Показувати номери рядків у режимі звичайного тексту (.txt) та RAW Markdown.",
+      settings_start_edit: "Запуск у режимі редагування",
+      settings_start_edit_desc: "Автоматично відкриває документи та нові вкладки одразу в режимі редагування.",
+      path_copied: "Шлях до файлу скопійовано до буфера обміну",
       settings_done: "Готово",
       recent_files_title: "НЕДАВНІ ФАЙЛИ",
       recent_files_clear: "Очистити все",
@@ -1699,7 +1732,10 @@
       autosave_5m: "كل 5 دقائق",
       autosave_15m: "كل 15 دقيقة",
       settings_linenums: "أرقام الأسطر",
-      settings_linenums_desc: "إظهار أرقام الأسطر في المحرر.",
+      settings_linenums_desc: "إظهار أرقام الأسطر في وضع النص العادي (.txt) ووضع Markdown الخام.",
+      settings_start_edit: "البدء في وضع التحرير",
+      settings_start_edit_desc: "فتح المستندات وعلامات التبويب الجديدة تلقائيًا في وضع التحرير.",
+      path_copied: "تم نسخ مسار الملف إلى الحافظة",
       settings_done: "تم",
       recent_files_title: "الملفات الأخيرة",
       recent_files_clear: "مسح الكل",
@@ -1837,7 +1873,10 @@
       autosave_5m: "हर 5 मिनट",
       autosave_15m: "हर 15 मिनट",
       settings_linenums: "पंक्ति संख्याएँ",
-      settings_linenums_desc: "संपादक में पंक्ति संख्याएँ दिखाएं।",
+      settings_linenums_desc: "सादे पाठ (.txt) और RAW मार्कडाउन मोड में पंक्ति संख्याएँ दिखाएं।",
+      settings_start_edit: "संपादन मोड में प्रारंभ करें",
+      settings_start_edit_desc: "दस्तावेज़ और नए टैब खोलते समय स्वचालित रूप से संपादन मोड में खोलें।",
+      path_copied: "फ़ाइल पथ क्लिपबोर्ड पर कॉपी हो गया",
       settings_done: "पूर्ण",
       recent_files_title: "हाल की फ़ाइलें",
       recent_files_clear: "सभी साफ़ करें",
@@ -1975,7 +2014,10 @@
       autosave_5m: "5分ごと",
       autosave_15m: "15分ごと",
       settings_linenums: "行番号",
-      settings_linenums_desc: "エディターに行番号を表示します。",
+      settings_linenums_desc: "プレーンテキスト (.txt) と RAW Markdown モードで行番号を表示します。",
+      settings_start_edit: "編集モードで開始",
+      settings_start_edit_desc: "ドキュメントや新しいタブを開いたときに自動的に編集モードで開きます。",
+      path_copied: "ファイルパスをクリップボードにコピーしました",
       settings_done: "完了",
       recent_files_title: "最近のファイル",
       recent_files_clear: "すべてクリア",
@@ -2113,7 +2155,10 @@
       autosave_5m: "每5分钟",
       autosave_15m: "每15分钟",
       settings_linenums: "行号",
-      settings_linenums_desc: "在编辑器中显示行号。",
+      settings_linenums_desc: "在纯文本 (.txt) 和 RAW Markdown 模式下显示行号。",
+      settings_start_edit: "以编辑模式启动",
+      settings_start_edit_desc: "打开文档或新建标签页时自动进入编辑模式。",
+      path_copied: "文件路径已复制到剪贴板",
       settings_done: "完成",
       recent_files_title: "最近使用的文件",
       recent_files_clear: "清除全部",
@@ -2251,7 +2296,10 @@
       autosave_5m: "每5分鐘",
       autosave_15m: "每15分鐘",
       settings_linenums: "行號",
-      settings_linenums_desc: "在編輯器中顯示行號。",
+      settings_linenums_desc: "在純文字 (.txt) 與 RAW Markdown 模式下顯示行號。",
+      settings_start_edit: "以編輯模式啟動",
+      settings_start_edit_desc: "開啟文件或新分頁時自動進入編輯模式。",
+      path_copied: "檔案路徑已複製到剪貼簿",
       settings_done: "完成",
       recent_files_title: "最近使用的檔案",
       recent_files_clear: "清除全部",
@@ -2389,7 +2437,10 @@
       autosave_5m: "5분마다",
       autosave_15m: "15분마다",
       settings_linenums: "줄 번호",
-      settings_linenums_desc: "편집기에서 줄 번호를 표시합니다.",
+      settings_linenums_desc: "일반 텍스트(.txt) 및 RAW 마크다운 모드에서 줄 번호를 표시합니다.",
+      settings_start_edit: "편집 모드로 시작",
+      settings_start_edit_desc: "문서나 새 탭을 열 때 자동으로 편집 모드로 시작합니다.",
+      path_copied: "파일 경로가 클립보드에 복사되었습니다",
       settings_done: "완료",
       recent_files_title: "최근 파일",
       recent_files_clear: "모두 지우기",
@@ -2527,7 +2578,10 @@
       autosave_5m: "Setiap 5 menit",
       autosave_15m: "Setiap 15 menit",
       settings_linenums: "Nomor Baris",
-      settings_linenums_desc: "Tampilkan nomor baris di editor.",
+      settings_linenums_desc: "Tampilkan nomor baris di mode Teks Biasa (.txt) dan RAW Markdown.",
+      settings_start_edit: "Mulai dalam Mode Edit",
+      settings_start_edit_desc: "Buka dokumen dan tab baru secara otomatis langsung dalam Mode Edit.",
+      path_copied: "Jalur file disalin ke papan klip",
       settings_done: "Selesai",
       recent_files_title: "BERKAS TERBARU",
       recent_files_clear: "Hapus Semua",
@@ -2665,7 +2719,10 @@
       autosave_5m: "Mỗi 5 phút",
       autosave_15m: "Mỗi 15 phút",
       settings_linenums: "Số dòng",
-      settings_linenums_desc: "Hiển thị số dòng trong trình chỉnh sửa.",
+      settings_linenums_desc: "Hiển thị số dòng ở chế độ Văn bản thuần (.txt) và RAW Markdown.",
+      settings_start_edit: "Bắt đầu ở Chế độ Chỉnh sửa",
+      settings_start_edit_desc: "Tự động mở tài liệu và tab mới trực tiếp ở Chế độ Chỉnh sửa.",
+      path_copied: "Đã sao chép đường dẫn tệp vào khay nhớ tạm",
       settings_done: "Xong",
       recent_files_title: "TỆP GẦN ĐÂY",
       recent_files_clear: "Xóa tất cả",
@@ -2803,7 +2860,10 @@
       autosave_5m: "Hər 5 dəqiqə",
       autosave_15m: "Hər 15 dəqiqə",
       settings_linenums: "Sətir nömrələri",
-      settings_linenums_desc: "Redaktorda sətir nömrələrini göstərin.",
+      settings_linenums_desc: "Adi mətn (.txt) və RAW Markdown rejimində sətir nömrələrini göstərin.",
+      settings_start_edit: "Redaktə rejimində başla",
+      settings_start_edit_desc: "Sənədləri və yeni vərəqləri açdıqda avtomatik redaktə rejimində açır.",
+      path_copied: "Fayl yolu mübadilə buferinə köçürüldü",
       settings_done: "Hazırdır",
       recent_files_title: "SON FAYLLAR",
       recent_files_clear: "Hamısını təmizlə",
@@ -2877,6 +2937,7 @@
     typewriterScrolling: getStored('typewriter_scrolling', 'false') === 'true',
     autoSaveInterval: getStored('autosave_interval', 'off'),
     showLineNumbers: getStored('line_numbers', 'false') === 'true',
+    startInEditMode: getStored('start_in_edit_mode', 'false') === 'true',
     userRequestedFolderSelection: false
   };
 
@@ -2987,6 +3048,7 @@
     settingsToggleTypewriter: document.getElementById('settings-toggle-typewriter'),
     settingsAutoSaveSelect: document.getElementById('settings-autosave-select'),
     settingsToggleLineNums: document.getElementById('settings-toggle-linenums'),
+    settingsToggleStartEdit: document.getElementById('settings-toggle-start-edit'),
     // Table Inserter
     toolTableBtn: document.getElementById('tool-table'),
     toolTablePopover: document.getElementById('tool-table-popover'),
@@ -3463,23 +3525,33 @@
       if ((window.__NEOTEXT_DATA__ || window.__NEOMD_DATA__) && (typeof (window.__NEOTEXT_DATA__ || window.__NEOMD_DATA__).content === 'string' || typeof (window.__NEOTEXT_DATA__ || window.__NEOMD_DATA__).rawMarkdown === 'string')) {
         renderData((window.__NEOTEXT_DATA__ || window.__NEOMD_DATA__));
       } else {
-        renderWelcomeFallback();
+        renderEmptyStateView();
       }
     };
     s.onerror = function() {
-      renderWelcomeFallback();
+      renderEmptyStateView();
     };
     document.head.appendChild(s);
   }
 
-  function renderWelcomeFallback() {
-    const isTr = (state.lang === 'tr');
-    renderData({
-      fileName: isTr ? 'NeoText Hoşgeldiniz.md' : 'Welcome to NeoText.md',
-      filePath: 'Introduction.md',
-      content: getWelcomeMarkdown(),
-      lastModified: Date.now()
-    });
+  function renderEmptyStateView() {
+    state.tabs = [];
+    state.activeTabId = null;
+    state.filePath = '';
+    state.fileName = 'NeoText';
+    state.rawMarkdown = '';
+    state.originalRaw = '';
+    state.isDirty = false;
+    state.isEditing = false;
+    state.isRawMode = false;
+    document.body.classList.remove('is-editing');
+    if (el.markdownBody) {
+      el.markdownBody.innerHTML = '';
+      el.markdownBody.removeAttribute('contenteditable');
+    }
+    updateWindowTitle();
+    renderTabsBar();
+    updateLineNumbers();
   }
 
     // Lightweight zero-dependency DOM-based HTML Sanitizer (XSS & Injection Protection)
@@ -3607,6 +3679,7 @@
 
     renderMarkdown();
     renderTabsBar();
+    maybeAutoEnterEditMode();
   }
 
   // Render Markdown / Plain Text to DOM
@@ -3614,7 +3687,7 @@
     const isTxt = isPlainTextDoc(state.fileName);
     if (isTxt) {
       el.markdownBody.classList.add('is-txt-document');
-      el.markdownBody.textContent = state.rawMarkdown;
+      el.markdownBody.textContent = (state.rawMarkdown || '').replace(/\r\n/g, '\n');
     } else {
       el.markdownBody.classList.remove('is-txt-document');
 
@@ -3663,7 +3736,10 @@
     calculateStats(state.rawMarkdown);
 
     // Cache heading positions for lag-free ScrollSpy
-    requestAnimationFrame(updateHeadingPositions);
+    requestAnimationFrame(() => {
+      updateHeadingPositions();
+      updateLineNumbers();
+    });
   }
 
   // Safe programmatic scroll
@@ -3776,7 +3852,7 @@
         handleScrollSpy();
         if (state.activeTabId && el.viewport) {
           const curTab = state.tabs.find(t => t.id === state.activeTabId);
-          if (curTab && !curTab.isRawMode) {
+          if (curTab) {
             curTab.scrollTop = el.viewport.scrollTop;
           }
         }
@@ -4105,6 +4181,156 @@
     }
   }
 
+  function maybeAutoEnterEditMode() {
+    if (!state.startInEditMode || state.tabs.length === 0) return;
+    const isLargeMd = !isPlainTextDoc(state.fileName) && state.rawMarkdown && state.rawMarkdown.length > 2 * 1024 * 1024;
+    if (isLargeMd) return;
+    if (!state.isEditing) {
+      toggleEditMode(true);
+    }
+  }
+
+  function findNearestEditableBlockAtY(clientY) {
+    if (!el.markdownBody) return null;
+    const blocks = Array.from(el.markdownBody.querySelectorAll('p, h1, h2, h3, h4, h5, h6, li, pre, td, th'))
+      .filter(blk => {
+        if (blk.closest('[contenteditable="false"]')) return false;
+        const r = blk.getBoundingClientRect();
+        return r && r.height > 0 && r.width > 0;
+      });
+    if (!blocks.length) return null;
+
+    let best = null;
+    let bestDist = Infinity;
+    for (const blk of blocks) {
+      const r = blk.getBoundingClientRect();
+      if (clientY >= r.top && clientY <= r.bottom) {
+        return { blk, rect: r, dist: 0 };
+      }
+      const dist = clientY < r.top ? (r.top - clientY) : (clientY - r.bottom);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = { blk, rect: r, dist };
+      }
+    }
+    return best;
+  }
+
+  function placeCaretNearPoint(clientX, clientY) {
+    if (!el.markdownBody || typeof document.caretRangeFromPoint !== 'function') return false;
+    const mbRect = el.markdownBody.getBoundingClientRect();
+    if (!mbRect || mbRect.width <= 0) return false;
+
+    const clampedX = Math.min(Math.max(clientX, mbRect.left + 8), mbRect.right - 8);
+    let probeY = clientY;
+    let targetBlk = null;
+
+    if (!isPlainTextDoc(state.fileName)) {
+      const hit = findNearestEditableBlockAtY(clientY);
+      if (!hit || hit.dist > 48) return false;
+      targetBlk = hit.blk;
+      probeY = Math.min(Math.max(clientY, hit.rect.top + 4), hit.rect.bottom - 4);
+    } else {
+      probeY = Math.min(Math.max(clientY, mbRect.top + 4), mbRect.bottom - 4);
+    }
+
+    const probeX = targetBlk
+      ? Math.min(Math.max(clientX, targetBlk.getBoundingClientRect().left + 6), targetBlk.getBoundingClientRect().right - 6)
+      : clampedX;
+
+    const range = document.caretRangeFromPoint(probeX, probeY);
+    if (!range || !el.markdownBody.contains(range.startContainer)) return false;
+    const sc = range.startContainer;
+    const scEl = sc.nodeType === 3 ? sc.parentElement : sc;
+    if (scEl && scEl.closest && scEl.closest('[contenteditable="false"]')) return false;
+    if (!isPlainTextDoc(state.fileName) && sc === el.markdownBody) return false;
+
+    const sel = window.getSelection();
+    if (!sel) return false;
+    sel.removeAllRanges();
+    sel.addRange(range);
+    el.markdownBody.focus({ preventScroll: true });
+    return true;
+  }
+
+  function syncActiveTabModes() {
+    if (!state.activeTabId) return;
+    const active = state.tabs.find(t => t.id === state.activeTabId);
+    if (active) {
+      active.isEditing = state.isEditing;
+      active.isRawMode = state.isRawMode;
+    }
+  }
+
+  function getVisualAnchorSnapshot() {
+    const vp = el.viewport;
+    if (!vp || !el.markdownBody || vp.scrollTop <= 16) {
+      return { atTop: true, scrollRatio: 0, snippet: '' };
+    }
+    const maxScroll = Math.max(1, vp.scrollHeight - vp.clientHeight);
+    const scrollRatio = vp.scrollTop / maxScroll;
+    const vpRect = vp.getBoundingClientRect();
+    let snippet = '';
+
+    if (isPlainTextDoc(state.fileName)) {
+      const r = typeof document.caretRangeFromPoint === 'function'
+        ? document.caretRangeFromPoint(vpRect.left + 80, vpRect.top + 28)
+        : null;
+      if (r && r.startContainer && r.startContainer.nodeType === 3) {
+        const txt = r.startContainer.textContent || '';
+        const nlBefore = txt.lastIndexOf('\n', r.startOffset);
+        const nlAfter = txt.indexOf('\n', r.startOffset);
+        const lineText = txt.slice(nlBefore + 1, nlAfter === -1 ? txt.length : nlAfter).trim();
+        if (lineText) snippet = lineText.slice(0, 48);
+      }
+    } else {
+      const blocks = el.markdownBody.querySelectorAll('h1, h2, h3, h4, h5, h6, p, li, pre, blockquote, tr');
+      for (const blk of blocks) {
+        const rect = blk.getBoundingClientRect();
+        if (rect.height > 0 && rect.bottom > vpRect.top + 12) {
+          const clean = (blk.textContent || '').replace(/\s+/g, ' ').trim();
+          if (clean.length >= 3) {
+            snippet = clean.slice(0, 48);
+            break;
+          }
+        }
+      }
+    }
+    return { atTop: false, scrollRatio, snippet };
+  }
+
+  function findClosestOffsetBySnippet(haystack, snippet, targetRatio) {
+    if (!haystack) return 0;
+    const expectedIdx = Math.floor(haystack.length * targetRatio);
+    const needles = [];
+    if (snippet && snippet.length >= 4) {
+      needles.push(snippet);
+      if (snippet.length > 24) needles.push(snippet.slice(0, 24));
+      if (snippet.length > 12) needles.push(snippet.slice(0, 12));
+    }
+    for (const needle of needles) {
+      let bestIdx = -1;
+      let bestDist = Infinity;
+      let pos = 0;
+      const lowerHay = haystack.toLowerCase();
+      const lowerNeedle = needle.toLowerCase();
+      while ((pos = lowerHay.indexOf(lowerNeedle, pos)) !== -1) {
+        const dist = Math.abs(pos - expectedIdx);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIdx = pos;
+        }
+        pos += Math.max(1, lowerNeedle.length);
+      }
+      if (bestIdx !== -1) {
+        const lineStart = haystack.lastIndexOf('\n', bestIdx);
+        return lineStart !== -1 ? lineStart + 1 : bestIdx;
+      }
+    }
+    const lineStart = haystack.lastIndexOf('\n', expectedIdx);
+    return lineStart !== -1 ? lineStart + 1 : expectedIdx;
+  }
+
   // In-place Easy Edit Mode Toggle
   function toggleEditMode(forceState) {
     const next = (typeof forceState === 'boolean') ? forceState : !state.isEditing;
@@ -4131,18 +4357,35 @@
       }
 
       document.body.classList.add('is-editing');
-      focusEditable(el.markdownBody, false);
+      if (el.viewport) {
+        el.viewport.scrollTop = savedScrollTop;
+      }
+      if (savedScrollTop <= 16) {
+        focusEditable(el.markdownBody, false);
+      } else if (el.viewport) {
+        const vpRect = el.viewport.getBoundingClientRect();
+        const placed = placeCaretNearPoint(vpRect.left + 80, vpRect.top + Math.min(80, vpRect.height * 0.25));
+        if (!placed) {
+          el.markdownBody.focus({ preventScroll: true });
+        }
+      } else {
+        el.markdownBody.focus({ preventScroll: true });
+      }
       if (el.viewport) {
         el.viewport.scrollTop = savedScrollTop;
         requestAnimationFrame(() => {
-          el.viewport.scrollTop = savedScrollTop;
+          if (el.viewport) el.viewport.scrollTop = savedScrollTop;
         });
       }
     } else {
       document.body.classList.remove('is-editing');
-      if (state.isRawMode) {
+      const wasInRaw = state.isRawMode;
+      if (wasInRaw) {
         toggleRawMode(false);
       }
+
+      const afterRawExitScroll = el.viewport ? el.viewport.scrollTop : savedScrollTop;
+      const restoreTarget = wasInRaw ? afterRawExitScroll : savedScrollTop;
 
       el.markdownBody.removeAttribute('contenteditable');
       el.markdownBody.querySelectorAll('[contenteditable="false"]').forEach(elem => {
@@ -4155,12 +4398,13 @@
       closeBulletPopover();
 
       if (el.viewport) {
-        el.viewport.scrollTop = savedScrollTop;
+        el.viewport.scrollTop = restoreTarget;
         requestAnimationFrame(() => {
-          el.viewport.scrollTop = savedScrollTop;
+          if (el.viewport) el.viewport.scrollTop = restoreTarget;
         });
       }
     }
+    syncActiveTabModes();
     updateToolbarActiveStates();
     applyTypewriterMode();
     updateLineNumbers();
@@ -4174,26 +4418,23 @@
     closeBulletPopover();
 
     const vp = el.viewport;
-    state.isRawMode = next;
-
-    if (state.isRawMode) {
-      // Capture visual scroll before hiding
+    if (next) {
+      const anchor = getVisualAnchorSnapshot();
       lastVisualScrollTop = vp ? vp.scrollTop : 0;
-      const maxScroll = vp ? (vp.scrollHeight - vp.clientHeight) : 0;
-      lastVisualScrollRatio = (vp && maxScroll > 0) ? (vp.scrollTop / maxScroll) : 0;
+      lastVisualScrollRatio = anchor.scrollRatio;
 
       // Sync visual DOM to raw editor textarea
       const isTxt = isPlainTextDoc(state.fileName);
       if (isTxt) {
-        state.rawMarkdown = el.markdownBody.innerText;
+        state.rawMarkdown = (el.markdownBody.innerText || '').replace(/\r\n/g, '\n');
       } else {
         state.rawMarkdown = htmlToMarkdown(el.markdownBody);
       }
       if (el.rawEditor) {
         el.rawEditor.value = state.rawMarkdown;
-        autoResizeRawEditor();
       }
 
+      state.isRawMode = true;
       if (el.markdownBody) {
         el.markdownBody.classList.add('raw-hidden');
         el.markdownBody.style.display = 'none';
@@ -4201,35 +4442,63 @@
       if (el.rawEditor) {
         el.rawEditor.style.display = 'block';
         el.rawEditor.classList.add('visible');
+        autoResizeRawEditor();
 
-        // Restore proportional cursor position
-        const totalLen = el.rawEditor.value.length;
-        const targetPos = Math.floor(totalLen * lastVisualScrollRatio);
-        const lineStart = el.rawEditor.value.lastIndexOf('\n', targetPos);
-        const caretPos = lineStart !== -1 ? lineStart + 1 : targetPos;
+        let caretPos = 0;
+        let targetScroll = 0;
+        if (!anchor.atTop) {
+          const val = el.rawEditor.value || '';
+          caretPos = findClosestOffsetBySnippet(val, anchor.snippet, anchor.scrollRatio);
+          const lineIdx = val.slice(0, caretPos).split('\n').length - 1;
+          const lines = val.split('\n');
+          const metrics = measureWrappedLinePositions(lines, el.rawEditor);
+          if (metrics.yPositions[lineIdx] !== undefined && vp) {
+            targetScroll = Math.max(0, el.rawEditor.offsetTop + metrics.yPositions[lineIdx] - 24);
+          } else if (vp) {
+            targetScroll = Math.round(Math.max(0, vp.scrollHeight - vp.clientHeight) * anchor.scrollRatio);
+          }
+        }
         el.rawEditor.setSelectionRange(caretPos, caretPos);
         el.rawEditor.focus({ preventScroll: true });
+
+        if (vp) {
+          vp.scrollTop = targetScroll;
+          requestAnimationFrame(() => {
+            autoResizeRawEditor();
+            if (el.viewport) el.viewport.scrollTop = targetScroll;
+            updateLineNumbers();
+          });
+        }
       }
       if (el.toolRawBtn) el.toolRawBtn.classList.add('active');
-
-      if (vp) {
-        autoResizeRawEditor();
-        const newMax = vp.scrollHeight - vp.clientHeight;
-        const targetScroll = Math.round(newMax * lastVisualScrollRatio);
-        vp.scrollTop = targetScroll;
-        requestAnimationFrame(() => {
-          autoResizeRawEditor();
-          const nm = vp.scrollHeight - vp.clientHeight;
-          vp.scrollTop = Math.round(nm * lastVisualScrollRatio);
-        });
-      }
     } else {
-      // Exiting RAW mode
-      const rawMax = vp ? (vp.scrollHeight - vp.clientHeight) : 0;
-      const rawRatio = (vp && rawMax > 0) ? (vp.scrollTop / rawMax) : 0;
+      // Exiting RAW mode: capture visible line/snippet before hiding rawEditor
+      const wasAtTop = !vp || vp.scrollTop <= 16;
+      const rawMax = vp ? Math.max(1, vp.scrollHeight - vp.clientHeight) : 1;
+      const rawRatio = vp ? (vp.scrollTop / rawMax) : 0;
+      let rawSnippet = '';
 
-      // Sync raw editor textarea back to visual DOM
+      if (!wasAtTop && el.rawEditor) {
+        const val = el.rawEditor.value || '';
+        const lines = val.split('\n');
+        const metrics = measureWrappedLinePositions(lines, el.rawEditor);
+        const vpTopInRaw = (vp ? vp.scrollTop : 0) - el.rawEditor.offsetTop + 24;
+        let topLine = 0;
+        for (let i = 0; i < metrics.yPositions.length; i++) {
+          if (metrics.yPositions[i] <= vpTopInRaw) topLine = i;
+          else break;
+        }
+        for (let j = topLine; j < Math.min(lines.length, topLine + 4); j++) {
+          const stripped = lines[j].replace(/^#{1,6}\s+|^[>\-*+\d.]+\s+|`+/g, '').replace(/[*_~[\]()]/g, '').replace(/\s+/g, ' ').trim();
+          if (stripped.length >= 3) {
+            rawSnippet = stripped.slice(0, 48);
+            break;
+          }
+        }
+      }
+
       if (el.rawEditor) state.rawMarkdown = el.rawEditor.value;
+      state.isRawMode = false;
       renderMarkdown();
 
       if (el.markdownBody) {
@@ -4252,20 +4521,55 @@
             elem.setAttribute('contenteditable', 'false');
           });
         }
-        el.markdownBody.focus({ preventScroll: true });
+      }
+
+      let targetScroll = 0;
+      if (!wasAtTop && vp) {
+        let matchedTop = null;
+        if (rawSnippet && el.markdownBody) {
+          const blocks = Array.from(el.markdownBody.querySelectorAll('h1, h2, h3, h4, h5, h6, p, li, pre, blockquote, tr'));
+          const needle = rawSnippet.slice(0, 28).toLowerCase();
+          const expectedBodyY = el.markdownBody.scrollHeight * rawRatio;
+          let bestDist = Infinity;
+          for (const blk of blocks) {
+            const clean = (blk.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
+            if (clean && needle && clean.includes(needle)) {
+              const dist = Math.abs(blk.offsetTop - expectedBodyY);
+              if (dist < bestDist) {
+                bestDist = dist;
+                matchedTop = Math.max(0, el.markdownBody.offsetTop + blk.offsetTop - 24);
+              }
+            }
+          }
+        }
+        targetScroll = (matchedTop !== null)
+          ? matchedTop
+          : Math.round(Math.max(0, vp.scrollHeight - vp.clientHeight) * rawRatio);
       }
 
       if (vp) {
-        const targetScroll = Math.abs(rawRatio - lastVisualScrollRatio) < 0.08
-          ? lastVisualScrollTop
-          : Math.round((vp.scrollHeight - vp.clientHeight) * rawRatio);
-
+        vp.scrollTop = targetScroll;
+      }
+      if (state.isEditing && el.markdownBody) {
+        if (wasAtTop) {
+          focusEditable(el.markdownBody, false);
+        } else if (vp) {
+          const vpRect = vp.getBoundingClientRect();
+          if (!placeCaretNearPoint(vpRect.left + 80, vpRect.top + 36)) {
+            el.markdownBody.focus({ preventScroll: true });
+          }
+        } else {
+          el.markdownBody.focus({ preventScroll: true });
+        }
+      }
+      if (vp) {
         vp.scrollTop = targetScroll;
         requestAnimationFrame(() => {
-          vp.scrollTop = targetScroll;
+          if (el.viewport) el.viewport.scrollTop = targetScroll;
         });
       }
     }
+    syncActiveTabModes();
     updateToolbarActiveStates();
     applyTypewriterMode();
     updateLineNumbers();
@@ -5338,7 +5642,10 @@
     state.fileName = newName;
     if (el.documentTitle) el.documentTitle.textContent = newName;
     document.title = newName + ' - NeoText';
-    if (el.statPath) el.statPath.textContent = newPath;
+    if (el.statPath) {
+      el.statPath.textContent = newPath;
+      el.statPath.title = newPath;
+    }
     setDirty(false);
     if (state.isRawMode) toggleRawMode(false);
     toggleEditMode(false);
@@ -5377,7 +5684,10 @@
     if (el.uiScaleDisplay) {
       el.uiScaleDisplay.textContent = percent + '%';
     }
-    requestAnimationFrame(updateHeadingPositions);
+    requestAnimationFrame(() => {
+      updateHeadingPositions();
+      updateLineNumbers();
+    });
   }
 
   function toggleTheme() {
@@ -5421,6 +5731,7 @@
       updateHeadingPositions();
       updateLineNumbers();
     });
+    setTimeout(updateLineNumbers, 260);
   }
 
   // Font Size
@@ -5433,6 +5744,7 @@
       updateHeadingPositions();
       updateLineNumbers();
     });
+    setTimeout(updateLineNumbers, 260);
   }
 
   // Sidebar Toggle
@@ -5988,6 +6300,9 @@
     if (el.settingsToggleLineNums) {
       el.settingsToggleLineNums.checked = !!state.showLineNumbers;
     }
+    if (el.settingsToggleStartEdit) {
+      el.settingsToggleStartEdit.checked = !!state.startInEditMode;
+    }
   }
 
   function initSettingsModal() {
@@ -6042,6 +6357,14 @@
         state.showLineNumbers = e.target.checked;
         setStored('line_numbers', state.showLineNumbers ? 'true' : 'false');
         updateLineNumbers();
+      });
+    }
+
+    // Start in Edit Mode Toggle
+    if (el.settingsToggleStartEdit) {
+      el.settingsToggleStartEdit.addEventListener('change', (e) => {
+        state.startInEditMode = e.target.checked;
+        setStored('start_in_edit_mode', state.startInEditMode ? 'true' : 'false');
       });
     }
 
@@ -6350,11 +6673,100 @@
   }
 
   // ==========================================
-  // Line Numbers Gutter Engine (v2.3.0-beta)
+  // Line Numbers Gutter Engine (Plain Text & RAW Markdown)
   // ==========================================
+  let lineMeasureMirror = null;
+
+  function measureWrappedLinePositions(lines, target) {
+    const computed = window.getComputedStyle(target);
+    const fontSize = parseFloat(computed.fontSize) || 16;
+    const rawLh = parseFloat(computed.lineHeight);
+    const lh = Number.isFinite(rawLh) && rawLh > 0 ? rawLh : Math.round(fontSize * 1.65);
+    const padTop = parseFloat(computed.paddingTop) || 0;
+    const count = Math.max(1, lines.length);
+
+    if (target.clientWidth <= 0) {
+      return {
+        lh,
+        fontSize,
+        padTop,
+        yPositions: Array.from({ length: count }, (_, i) => Math.round(padTop + i * lh))
+      };
+    }
+
+    if (!lineMeasureMirror) {
+      lineMeasureMirror = document.createElement('div');
+      lineMeasureMirror.setAttribute('aria-hidden', 'true');
+      lineMeasureMirror.style.position = 'fixed';
+      lineMeasureMirror.style.top = '-99999px';
+      lineMeasureMirror.style.left = '-99999px';
+      lineMeasureMirror.style.visibility = 'hidden';
+      lineMeasureMirror.style.pointerEvents = 'none';
+      lineMeasureMirror.style.zIndex = '-1';
+      lineMeasureMirror.style.margin = '0';
+      document.body.appendChild(lineMeasureMirror);
+    }
+
+    const m = lineMeasureMirror;
+    m.style.boxSizing = 'border-box';
+    m.style.width = target.clientWidth + 'px';
+    m.style.paddingTop = computed.paddingTop;
+    m.style.paddingRight = computed.paddingRight;
+    m.style.paddingBottom = computed.paddingBottom;
+    m.style.paddingLeft = computed.paddingLeft;
+    m.style.fontFamily = computed.fontFamily;
+    m.style.fontSize = computed.fontSize;
+    m.style.fontWeight = computed.fontWeight;
+    m.style.fontStyle = computed.fontStyle;
+    m.style.letterSpacing = computed.letterSpacing;
+    m.style.lineHeight = computed.lineHeight;
+    m.style.tabSize = computed.tabSize || '2';
+    m.style.whiteSpace = 'pre-wrap';
+    m.style.wordBreak = 'break-word';
+    m.style.overflowWrap = 'break-word';
+    m.style.direction = computed.direction || 'ltr';
+
+    m.textContent = '';
+    const frag = document.createDocumentFragment();
+    const markers = new Array(count);
+
+    for (let i = 0; i < count; i++) {
+      const span = document.createElement('span');
+      span.style.display = 'inline';
+      span.style.padding = '0';
+      span.style.margin = '0';
+      span.style.border = '0';
+      span.textContent = '\u200B';
+      markers[i] = span;
+      frag.appendChild(span);
+      if (lines[i]) {
+        frag.appendChild(document.createTextNode(lines[i]));
+      }
+      if (i < count - 1) {
+        frag.appendChild(document.createTextNode('\n'));
+      }
+    }
+    m.appendChild(frag);
+
+    const mRect = m.getBoundingClientRect();
+    const yPositions = new Array(count);
+    for (let i = 0; i < count; i++) {
+      const r = markers[i].getBoundingClientRect();
+      if (r && r.height > 0) {
+        const center = ((r.top + r.bottom) * 0.5) - mRect.top;
+        yPositions[i] = Math.round(center - (lh * 0.5));
+      } else {
+        yPositions[i] = Math.round(i === 0 ? padTop : yPositions[i - 1] + lh);
+      }
+    }
+    m.textContent = '';
+    return { lh, fontSize, padTop, yPositions };
+  }
+
   function updateLineNumbers() {
     if (!el.lineNumbersGutter) return;
-    const shouldShow = state.showLineNumbers && (state.isEditing || state.isRawMode);
+    const isTxt = isPlainTextDoc(state.fileName);
+    const shouldShow = state.showLineNumbers && state.tabs.length > 0 && (state.isRawMode || isTxt);
     document.body.classList.toggle('show-line-numbers', shouldShow);
     el.lineNumbersGutter.style.display = shouldShow ? 'block' : 'none';
 
@@ -6366,144 +6778,36 @@
     const target = (state.isRawMode && el.rawEditor) ? el.rawEditor : el.markdownBody;
     if (!target) return;
 
-    // Align gutter horizontally and vertically to the active editor
-    const gutterLeft = Math.max(6, target.offsetLeft - 48);
+    const computed = window.getComputedStyle(target);
+    const padLeft = parseFloat(computed.paddingLeft) || 0;
+    const gutterLeft = Math.max(6, target.offsetLeft + padLeft - 48);
     el.lineNumbersGutter.style.left = gutterLeft + 'px';
     el.lineNumbersGutter.style.top = target.offsetTop + 'px';
     el.lineNumbersGutter.style.height = target.offsetHeight + 'px';
 
+    let rawText = '';
     if (state.isRawMode && el.rawEditor) {
-      const lines = (el.rawEditor.value || '').split('\n');
-      const count = Math.max(1, lines.length);
-      const computed = window.getComputedStyle(el.rawEditor);
-      const padTop = parseFloat(computed.paddingTop) || 0;
-      const lh = parseFloat(computed.lineHeight) || (parseFloat(computed.fontSize) * 1.65) || 24;
-
-      let html = '';
-      for (let i = 0; i < count; i++) {
-        const y = Math.round(padTop + (i * lh));
-        html += `<div class="gutter-line-num" style="top:${y}px;">${i + 1}</div>`;
-      }
-      el.lineNumbersGutter.innerHTML = html;
-      return;
+      rawText = (el.rawEditor.value || '').replace(/\r\n/g, '\n');
+    } else if (state.isEditing) {
+      rawText = (target.innerText || '').replace(/\r\n/g, '\n');
+    } else {
+      rawText = (target.textContent || state.rawMarkdown || '').replace(/\r\n/g, '\n');
     }
 
-    // In markdownBody (plain text or markdown):
-    try {
-      const computedStyle = window.getComputedStyle(target);
-      const padTop = parseFloat(computedStyle.paddingTop) || 0;
-      const lh = parseFloat(computedStyle.lineHeight) || (parseFloat(computedStyle.fontSize) * 1.625) || 26;
-      const cRect = target.getBoundingClientRect();
-
-      // Universal text lines extraction
-      const isTxt = isPlainTextDoc(state.fileName);
-      const raw = isTxt ? (target.innerText || target.textContent || state.rawMarkdown || '') : (target.innerText || state.rawMarkdown || '');
-      const textLines = raw.split('\n');
-      // Normalize Edge trailing \n quirk from innerText on block containers
-      if (textLines.length > 1 && textLines[textLines.length - 1] === '' && target.lastElementChild && target.lastElementChild.tagName === 'DIV' && target.lastElementChild.innerHTML !== '<br>') {
-        textLines.pop();
-      }
-      const lineCount = Math.max(1, textLines.length);
-      const yPositions = new Array(lineCount);
-
-      // Check if target has block children (DIV/P) matching lineCount
-      const children = Array.from(target.childNodes).filter(n => {
-        if (n.nodeType === 1) return true;
-        if (n.nodeType === 3 && n.textContent.trim().length > 0) return true;
-        return false;
-      });
-
-      const allDivs = children.length > 0 && children.every(c => c.nodeType === 1 && (c.tagName === 'DIV' || c.tagName === 'P'));
-
-      if (allDivs && children.length === lineCount) {
-        for (let i = 0; i < lineCount; i++) {
-          const elDiv = children[i];
-          const r = elDiv.getBoundingClientRect();
-          yPositions[i] = Math.round(r.top - cRect.top);
-        }
-      } else {
-        // Collect all text nodes
-        const walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT, null);
-        const textNodes = [];
-        let tNode;
-        while ((tNode = walker.nextNode())) {
-          textNodes.push(tNode);
-        }
-
-        if (textNodes.length > 0) {
-          const range = document.createRange();
-          let globalCharOffset = 0;
-          const nodeMap = textNodes.map(tn => {
-            const start = globalCharOffset;
-            globalCharOffset += tn.textContent.length;
-            return { node: tn, start: start, end: globalCharOffset };
-          });
-
-          let currentSearchOffset = 0;
-          let lastValidY = padTop;
-
-          for (let i = 0; i < lineCount; i++) {
-            const lineStr = textLines[i];
-            const entry = nodeMap.find(m => currentSearchOffset >= m.start && currentSearchOffset <= m.end) || nodeMap[nodeMap.length - 1];
-            let y = null;
-
-            if (entry) {
-              try {
-                const offsetInNode = Math.min(Math.max(0, currentSearchOffset - entry.start), entry.node.length);
-                range.setStart(entry.node, offsetInNode);
-                range.collapse(true);
-                const r = range.getBoundingClientRect();
-                if (r && r.height > 0) {
-                  y = Math.round(r.top - cRect.top);
-                  lastValidY = y;
-                }
-              } catch (e) {}
-            }
-
-            if (y === null) {
-              y = (i === 0) ? Math.round(padTop) : Math.round(lastValidY + lh);
-              lastValidY = y;
-            }
-
-            yPositions[i] = y;
-            currentSearchOffset += lineStr.length + 1; // +1 for \n
-          }
-        } else {
-          // Pure linear fallback
-          for (let i = 0; i < lineCount; i++) {
-            yPositions[i] = Math.round(padTop + (i * lh));
-          }
-        }
-      }
-
-      // Ensure strictly non-decreasing, non-overlapping Y positions
-      let curY = padTop;
-      for (let i = 0; i < lineCount; i++) {
-        if (typeof yPositions[i] === 'number') {
-          if (i === 0) {
-            curY = yPositions[0];
-          } else {
-            curY = Math.max(curY + lh, yPositions[i]);
-          }
-        } else {
-          if (i > 0) curY = Math.round(curY + lh);
-        }
-        yPositions[i] = Math.round(curY);
-      }
-
-      let html = '';
-      for (let i = 0; i < lineCount; i++) {
-        html += `<div class="gutter-line-num" style="top:${yPositions[i]}px;">${i + 1}</div>`;
-      }
-      el.lineNumbersGutter.innerHTML = html;
-    } catch (err) {
-      const lineCount = Math.max(1, ((target.innerText || '').split('\n')).length);
-      let html = '';
-      for (let i = 0; i < lineCount; i++) {
-        html += `<div class="gutter-line-num" style="top:${Math.round(i * 26)}px;">${i + 1}</div>`;
-      }
-      el.lineNumbersGutter.innerHTML = html;
+    const lines = rawText.split('\n');
+    if (!state.isRawMode && state.isEditing && lines.length > 1 && lines[lines.length - 1] === '' && target.lastElementChild && target.lastElementChild.tagName === 'DIV' && target.lastElementChild.innerHTML !== '<br>') {
+      lines.pop();
     }
+
+    const metrics = measureWrappedLinePositions(lines, target);
+    el.lineNumbersGutter.style.setProperty('--gutter-font-size', (Math.round(metrics.fontSize * 0.82 * 10) / 10) + 'px');
+    el.lineNumbersGutter.style.setProperty('--gutter-lh', metrics.lh.toFixed(2) + 'px');
+
+    let html = '';
+    for (let i = 0; i < metrics.yPositions.length; i++) {
+      html += `<div class="gutter-line-num" style="top:${metrics.yPositions[i]}px;">${i + 1}</div>`;
+    }
+    el.lineNumbersGutter.innerHTML = html;
   }
 
   // ==========================================
@@ -6679,6 +6983,7 @@
     saveCurrentTabState();
     state.tabs.push(newTab);
     switchTab(tabId);
+    maybeAutoEnterEditMode();
     return newTab;
   }
 
@@ -6691,7 +6996,9 @@
       if (state.isRawMode && el.rawEditor) {
         state.rawMarkdown = el.rawEditor.value;
       } else if (el.markdownBody) {
-        state.rawMarkdown = htmlToMarkdown(el.markdownBody);
+        state.rawMarkdown = isPlainTextDoc(state.fileName)
+          ? (el.markdownBody.innerText || '').replace(/\r\n/g, '\n')
+          : htmlToMarkdown(el.markdownBody);
       }
     }
 
@@ -6702,22 +7009,12 @@
     active.isDirty = state.isDirty;
     active.isEditing = state.isEditing;
     active.isRawMode = state.isRawMode;
-    active.scrollTop = (active.isRawMode && el.rawEditor)
-      ? el.rawEditor.scrollTop
-      : (el.viewport ? el.viewport.scrollTop : 0);
+    active.scrollTop = el.viewport ? el.viewport.scrollTop : 0;
   }
 
-  function restoreTabScroll(targetScroll, isRaw) {
+  function restoreTabScroll(targetScroll) {
     const s = Math.max(0, targetScroll || 0);
-    if (isRaw && el.rawEditor) {
-      el.rawEditor.scrollTop = s;
-      requestAnimationFrame(() => {
-        if (el.rawEditor) el.rawEditor.scrollTop = s;
-      });
-      setTimeout(() => {
-        if (el.rawEditor) el.rawEditor.scrollTop = s;
-      }, 50);
-    } else if (el.viewport) {
+    if (el.viewport) {
       el.viewport.scrollTop = s;
       requestAnimationFrame(() => {
         if (el.viewport) el.viewport.scrollTop = s;
@@ -6740,14 +7037,16 @@
     const targetTab = state.tabs.find(t => t.id === tabId);
     if (!targetTab) return;
 
+    // Reset current visual/raw UI state cleanly before hydrating next tab
+    if (state.isRawMode) toggleRawMode(false);
+    if (state.isEditing) toggleEditMode(false);
+
     state.activeTabId = tabId;
     state.filePath = targetTab.filePath;
     state.fileName = targetTab.fileName;
     state.rawMarkdown = targetTab.rawMarkdown;
     state.originalRaw = targetTab.originalRaw;
     state.isDirty = targetTab.isDirty;
-    state.isEditing = targetTab.isEditing || false;
-    state.isRawMode = targetTab.isRawMode || false;
 
     if (el.documentTitle) {
       el.documentTitle.textContent = state.fileName;
@@ -6755,10 +7054,17 @@
     updateWindowTitle();
     updateConvertButtonLabel();
 
-    renderMarkdown();
+    const savedScroll = targetTab.scrollTop || 0;
+    const wantEdit = !!targetTab.isEditing;
+    const wantRaw = !!(wantEdit && targetTab.isRawMode);
 
-    toggleEditMode(state.isEditing);
-    if (state.isEditing && state.isRawMode) {
+    renderMarkdown();
+    if (el.viewport) el.viewport.scrollTop = savedScroll;
+
+    if (wantEdit) {
+      toggleEditMode(true);
+    }
+    if (wantRaw) {
       toggleRawMode(true);
     }
     updateFloatingSaveButton();
@@ -6770,8 +7076,8 @@
       requestAnimationFrame(updateHeadingPositions);
     }
 
-    const savedScroll = targetTab.scrollTop || 0;
-    restoreTabScroll(savedScroll, targetTab.isRawMode);
+    restoreTabScroll(savedScroll);
+    requestAnimationFrame(updateLineNumbers);
 
     document.querySelectorAll('.tree-row').forEach(row => {
       if (row.dataset.path === state.filePath) {
@@ -7463,12 +7769,12 @@
         cur.rawMarkdown = content;
         cur.originalRaw = content;
         switchTab(cur.id);
+        maybeAutoEnterEditMode();
         return;
       }
     }
 
-    const tab = createNewTab(fileName, content, filePath);
-    switchTab(tab.id);
+    createNewTab(fileName, content, filePath);
   }
 
   // ==========================================
@@ -7660,69 +7966,6 @@
       el.markdownBody.addEventListener('mouseup', updateToolbarActiveStates);
     }
 
-    function findNearestEditableBlockAtY(clientY) {
-      if (!el.markdownBody) return null;
-      const blocks = Array.from(el.markdownBody.querySelectorAll('p, h1, h2, h3, h4, h5, h6, li, pre, td, th'))
-        .filter(blk => {
-          if (blk.closest('[contenteditable="false"]')) return false;
-          const r = blk.getBoundingClientRect();
-          return r && r.height > 0 && r.width > 0;
-        });
-      if (!blocks.length) return null;
-
-      let best = null;
-      let bestDist = Infinity;
-      for (const blk of blocks) {
-        const r = blk.getBoundingClientRect();
-        if (clientY >= r.top && clientY <= r.bottom) {
-          return { blk, rect: r, dist: 0 };
-        }
-        const dist = clientY < r.top ? (r.top - clientY) : (clientY - r.bottom);
-        if (dist < bestDist) {
-          bestDist = dist;
-          best = { blk, rect: r, dist };
-        }
-      }
-      return best;
-    }
-
-    function placeCaretNearPoint(clientX, clientY) {
-      if (!el.markdownBody || typeof document.caretRangeFromPoint !== 'function') return false;
-      const mbRect = el.markdownBody.getBoundingClientRect();
-      if (!mbRect || mbRect.width <= 0) return false;
-
-      const clampedX = Math.min(Math.max(clientX, mbRect.left + 8), mbRect.right - 8);
-      let probeY = clientY;
-      let targetBlk = null;
-
-      if (!isPlainTextDoc(state.fileName)) {
-        const hit = findNearestEditableBlockAtY(clientY);
-        if (!hit || hit.dist > 48) return false;
-        targetBlk = hit.blk;
-        probeY = Math.min(Math.max(clientY, hit.rect.top + 4), hit.rect.bottom - 4);
-      } else {
-        probeY = Math.min(Math.max(clientY, mbRect.top + 4), mbRect.bottom - 4);
-      }
-
-      const probeX = targetBlk
-        ? Math.min(Math.max(clientX, targetBlk.getBoundingClientRect().left + 6), targetBlk.getBoundingClientRect().right - 6)
-        : clampedX;
-
-      const range = document.caretRangeFromPoint(probeX, probeY);
-      if (!range || !el.markdownBody.contains(range.startContainer)) return false;
-      const sc = range.startContainer;
-      const scEl = sc.nodeType === 3 ? sc.parentElement : sc;
-      if (scEl && scEl.closest && scEl.closest('[contenteditable="false"]')) return false;
-      if (!isPlainTextDoc(state.fileName) && sc === el.markdownBody) return false;
-
-      const sel = window.getSelection();
-      if (!sel) return false;
-      sel.removeAllRanges();
-      sel.addRange(range);
-      el.markdownBody.focus({ preventScroll: true });
-      return true;
-    }
-
     // Viewport background click in edit mode -> place caret on matching line row, or end if below content
     if (el.viewport) {
       el.viewport.addEventListener('click', (e) => {
@@ -7734,6 +7977,27 @@
           } else {
             el.markdownBody.focus({ preventScroll: true });
           }
+        }
+      });
+    }
+
+    // Sidebar file path click-to-copy + transition line number sync
+    if (el.statPath) {
+      el.statPath.addEventListener('click', () => {
+        const pathText = state.filePath || state.fileName || '';
+        if (!pathText || pathText === '-') return;
+        if (typeof copyTextToClipboard === 'function') {
+          copyTextToClipboard(pathText).then(() => {
+            const dict = I18N[state.lang || 'en'] || I18N.en;
+            showToast((dict.path_copied || 'Dosya yolu panoya kopyalandı') + ': ' + (state.fileName || pathText));
+          }).catch(() => {});
+        }
+      });
+    }
+    if (el.markdownBody) {
+      el.markdownBody.addEventListener('transitionend', (e) => {
+        if (e.propertyName === 'max-width') {
+          updateLineNumbers();
         }
       });
     }

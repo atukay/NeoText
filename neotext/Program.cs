@@ -37,8 +37,8 @@ using Microsoft.Web.WebView2.WinForms;
 [assembly: AssemblyDescription("NeoText - High-Performance Text and Markdown Workspace")]
 [assembly: AssemblyCompany("The NeoText Project")]
 [assembly: AssemblyCopyright("Copyright © 2026 The NeoText Project (atukay)")]
-[assembly: AssemblyFileVersion("2.2.3.0")]
-[assembly: AssemblyVersion("2.2.3.0")]
+[assembly: AssemblyFileVersion("2.2.4.0")]
+[assembly: AssemblyVersion("2.2.4.0")]
 
 
 namespace NeoText
@@ -54,6 +54,24 @@ namespace NeoText
         [DllImport("shell32.dll", SetLastError = true)]
         private static extern int SetCurrentProcessExplicitAppUserModelID([MarshalAs(UnmanagedType.LPWStr)] string AppID);
 
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = false)]
+        private static extern int GetCurrentPackageFullName(ref uint packageFullNameLength, StringBuilder packageFullName);
+
+        private static bool IsPackagedApp()
+        {
+            try
+            {
+                uint len = 0;
+                int res = GetCurrentPackageFullName(ref len, null);
+                // ERROR_INSUFFICIENT_BUFFER (122) => running inside MSIX package; APPMODEL_ERROR_NO_PACKAGE (15700) => unpackaged
+                return res == 122 || res == 0;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
         internal static string GetProfileDir()
         {
             return Path.Combine(
@@ -68,7 +86,10 @@ namespace NeoText
         static void Main(string[] args)
         {
             try { SetProcessDpiAwareness(2); } catch { try { SetProcessDPIAware(); } catch { } }
-            try { SetCurrentProcessExplicitAppUserModelID("NeoText"); } catch { }
+            if (!IsPackagedApp())
+            {
+                try { SetCurrentProcessExplicitAppUserModelID("NeoText"); } catch { }
+            }
 
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
