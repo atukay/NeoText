@@ -112,8 +112,9 @@ namespace NeoText
                 Console.WriteLine("Notice creating Start Menu shortcut: " + ex.Message);
             }
 
-            // Clean up legacy NeoMD registry entries
+            // Clean up legacy NeoMD registry entries and unsafe executable shell associations (.bat / .cmd)
             CleanLegacyNeoMDKeys();
+            CleanUnsafeExecutableAssociations();
 
             // 1. Right-click on any file
             using (RegistryKey key = Registry.CurrentUser.CreateSubKey(@"Software\Classes\*\shell\NeoText"))
@@ -265,7 +266,7 @@ namespace NeoText
             }
 
             string[] genericExts = new string[] {
-                ".text", ".log", ".bat", ".cmd",
+                ".text", ".log",
                 ".json", ".xml", ".ini", ".cfg", ".conf",
                 ".yaml", ".yml", ".toml", ".csv", ".tsv",
                 ".sql", ".py", ".js", ".ts", ".cs", ".sh",
@@ -300,7 +301,7 @@ namespace NeoText
                         {
                             string[] exts = new string[] {
                                 ".md", ".markdown", ".mdown", ".mkd", ".mkdn",
-                                ".txt", ".text", ".log", ".bat", ".cmd",
+                                ".txt", ".text", ".log",
                                 ".json", ".xml", ".ini", ".cfg", ".conf",
                                 ".yaml", ".yml", ".toml", ".csv", ".tsv",
                                 ".sql", ".py", ".js", ".ts", ".cs", ".sh",
@@ -399,6 +400,61 @@ namespace NeoText
             // 15. Broadcast Shell Association and Icon Changes
             SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, IntPtr.Zero, IntPtr.Zero);
             Console.WriteLine("Shell registration successfully completed for NeoText.");
+        }
+
+        private static void CleanUnsafeExecutableAssociations()
+        {
+            string[] unsafeExts = new string[] { ".bat", ".cmd" };
+            foreach (string ext in unsafeExts)
+            {
+                try
+                {
+                    string progidsPath = @"Software\Classes\" + ext + @"\OpenWithProgids";
+                    using (RegistryKey progKey = Registry.CurrentUser.OpenSubKey(progidsPath, true))
+                    {
+                        if (progKey != null)
+                        {
+                            progKey.DeleteValue("NeoText.GenericDocument", false);
+                            progKey.DeleteValue("NeoText.Document", false);
+                            progKey.DeleteValue("NeoText.TextDocument", false);
+                            if (progKey.ValueCount == 0 && progKey.SubKeyCount == 0)
+                            {
+                                progKey.Close();
+                                Registry.CurrentUser.DeleteSubKey(progidsPath, false);
+                            }
+                        }
+                    }
+
+                    using (RegistryKey extKey = Registry.CurrentUser.OpenSubKey(@"Software\Classes\" + ext, false))
+                    {
+                        if (extKey != null && extKey.ValueCount == 0 && extKey.SubKeyCount == 0)
+                        {
+                            extKey.Close();
+                            Registry.CurrentUser.DeleteSubKey(@"Software\Classes\" + ext, false);
+                        }
+                    }
+
+                    using (RegistryKey fileExtsKey = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Explorer\FileExts\" + ext + @"\OpenWithProgids", true))
+                    {
+                        if (fileExtsKey != null)
+                        {
+                            fileExtsKey.DeleteValue("NeoText.GenericDocument", false);
+                        }
+                    }
+
+                    using (RegistryKey supKey = Registry.CurrentUser.OpenSubKey(@"Software\Classes\Applications\NeoText.exe\SupportedTypes", true))
+                    {
+                        if (supKey != null)
+                        {
+                            supKey.DeleteValue(ext, false);
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Notice cleaning unsafe association (" + ext + "): " + ex.Message);
+                }
+            }
         }
 
         private static void CleanLegacyNeoMDKeys()
